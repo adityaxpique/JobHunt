@@ -316,3 +316,14 @@ web/out/
 # Regenerate with `npm run harvest:buildlist`.
 buildlist-*.yml
 buildlist-*.yml.progress.json
+# career-ops-ie (fork-local): commit the fork's path declarations and its own
+# opt-in plugin source. Both hold no personal data. Kept AFTER upstream's rules
+# because Git applies the last matching pattern.
+!config/local-paths.txt
+!plugins.local/
+plugins.local/*
+!plugins.local/jobspy-ie/
+plugins.local/jobspy-ie/.venv/
+plugins.local/jobspy-ie/__pycache__/
+# Resolver scratch files (regenerated every run)
+ie/data/.discover-*

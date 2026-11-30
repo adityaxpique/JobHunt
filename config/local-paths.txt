@@ -1,0 +1,14 @@
+# career-ops-ie: files this fork owns that upstream does not ship.
+# Read by update-system.mjs (never overwritten on update) and by
+# validate-system-paths-coverage.mjs. See README-IE.md -> "Safe upstream updates".
+#
+# Files the fork adds UNDER upstream system directories (providers/, tests/,
+# docs/, modes/regional/) cannot be declared here: the updater refuses any path
+# inside a SYSTEM_PATHS directory. They use distinctive "-ie"/"IE_" names so an
+# upstream file never collides with them; DECISIONS-IE.md D-003 lists them.
+
+JobHunt.md
+PROGRESS-IE.md
+DECISIONS-IE.md
+README-IE.md
+ie/
