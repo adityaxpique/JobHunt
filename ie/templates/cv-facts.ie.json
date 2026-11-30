@@ -1,0 +1,22 @@
+{
+  "allow_metrics": [],
+  "allow_facts": [],
+  "allow_swaps": [
+    "evaluated -> conducted"
+  ],
+  "forbidden_phrases": [
+    "Fortune 500",
+    "patented",
+    "Date of birth",
+    "Marital status",
+    "PPS number",
+    "PPSN"
+  ],
+  "warn_phrases": [
+    "maybe",
+    "Nationality:",
+    "organization",
+    "optimize",
+    "résumé"
+  ]
+}

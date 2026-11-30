@@ -1,0 +1,94 @@
+# config/profile.yml for career-ops-ie: Ireland defaults, NO personal facts.
+#
+# Installed by `node ie/install-ie.mjs` (only when config/profile.yml does not
+# exist yet). Every personal field is TODO(owner). career-ops' onboarding (run
+# `claude` in the repo) and the house rule in modes/_custom.md ask you for
+# each TODO(owner) value before any evaluation. Nothing here was guessed.
+#
+# Full schema with every optional key: config/profile.example.yml.
+# Structural check: node validate-profile.mjs
+
+candidate:
+  full_name: "TODO(owner)"
+  email: "TODO(owner)"
+  phone: "TODO(owner)"              # Irish format if you have one, e.g. +353 8x xxx xxxx
+  location: "TODO(owner)"           # e.g. "Dublin, Ireland": city + country only, no full address on an Irish CV
+  linkedin: "TODO(owner)"
+  portfolio_url: "TODO(owner)"      # delete the line if you have none
+  github: "TODO(owner)"             # delete the line if you have none
+  # years_of_experience: TODO(owner)   # a number; leave commented until you set it
+  # Irish CV convention: no photo, date of birth, marital status or nationality.
+  photo: ""
+  photo_style: rounded
+
+target_roles:
+  primary:
+    - "TODO(owner)"                 # e.g. "Software Engineer", "Data Analyst": also used by the jobspy-ie plugin as search terms
+  archetypes:
+    - name: "TODO(owner)"
+      level: "TODO(owner)"
+      fit: "primary"
+
+narrative:
+  headline: "TODO(owner)"
+  exit_story: "TODO(owner)"
+  superpowers:
+    - "TODO(owner)"
+  proof_points: []                  # TODO(owner): add from your project write-ups via /career-ops intake
+
+compensation:
+  # Ireland: salaries are quoted as gross annual EUR. Do not convert from another currency here.
+  target_range: "TODO(owner)"       # e.g. "€55,000-€70,000"
+  currency: "EUR"
+  minimum: "TODO(owner)"
+  location_flexibility: "TODO(owner)"   # e.g. "Hybrid in Dublin, 2-3 days on site"
+
+location:
+  country: "TODO(owner)"            # where you live now (not where you want to work)
+  city: "TODO(owner)"
+  timezone: "TODO(owner)"           # Europe/Dublin if you live in Ireland
+  visa_status: "TODO(owner)"
+  # Leave these two commented until set: an unset value means "unknown", which
+  # the evaluation flags, while a wrong default would silently mis-score jobs.
+  # authorized_in: ["TODO(owner)"]
+  # needs_sponsorship: TODO(owner)
+  #
+  # ── career-ops-ie keys (read by modes/regional/ie.md and ie/ie-signals.mjs) ──
+  # Your right to work in Ireland, in your own words or one of:
+  #   irish-citizen | uk-citizen-cta | eu-eea-swiss-citizen | stamp-4 |
+  #   stamp-1g | critical-skills-permit | general-employment-permit |
+  #   needs-sponsorship | other: <text>
+  # Compared with the work-authorisation wording in each JD; a mismatch is
+  # flagged in the evaluation, never used to silently drop a job.
+  work_authorisation: "TODO(owner)"
+  regional_mode: ie                 # routes evaluations through modes/regional/ie.md (see modes/_custom.md)
+  target_locations:                 # Irish places you would work in; edit freely
+    - Dublin
+    - Cork
+    - Galway
+    - Limerick
+    - Waterford
+    - Athlone
+    - Shannon
+    - Sligo
+    - Kilkenny
+    - "Remote - Ireland"
+  include_northern_ireland: false   # Belfast/Derry roles (UK right-to-work rules apply)
+  include_remote_emea: false        # "Remote - EMEA/Europe" roles
+
+language:
+  output: en                        # Irish/British spelling is enforced by modes/regional/ie.md
+
+spend_tier: standard
+
+# Irish CVs and cover letters are printed on A4.
+page_format: a4
+
+cv:
+  output_format: "html"
+  # Irish convention: a CV is usually at most 2 pages.
+  max_pages: 2
+
+cover_letter:
+  # notice_period_days: TODO(owner)
+  primary_domain: "TODO(owner)"
