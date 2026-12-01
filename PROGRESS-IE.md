@@ -1,6 +1,80 @@
 # career-ops-ie: progress log
 
-(The morning summary goes at the top once the run is finished.)
+## Morning summary (2026-12-01)
+
+**Status:** every milestone M0–M10 is committed and pushed to `origin/main` (your private repo). It is set up and verified with sample data. **It now needs your CV and your answers** (steps below). Nothing was applied to, submitted or logged in to.
+
+### What works
+- **career-ops 1.40.0** is installed from upstream with history (`upstream` remote = career-ops; you push to `origin`).
+- **Ireland scanning:** `portals.yml` is installed with **153 employers verified hiring in Ireland**:
+  - every one probed live and shown to have at least one posting located in the Republic of Ireland;
+  - plus Google, Amazon/AWS, Apple, DAA, An Post and ESB, scoped to Ireland;
+  - plus **publicjobs.ie** (all civil/public service competitions) and **EURES Ireland** (about 1,000 vacancies, including JobsIreland.ie).
+  - `verify-portals.mjs`: 153 live, 1 empty, 2 issues, both since fixed.
+- **Two new providers:** `oleeo-ie` (publicjobs.ie, closing dates recorded automatically) and `eures-ie` (EU public API).
+- **Irish calibration:** `modes/regional/ie.md` covers CV and cover-letter conventions, work authorisation, public sector, agencies, NI/remote and salary as stated. `ie/ie-signals.mjs` flags work authorisation (compared with your profile, `unknown` until you set it), agency, application form, public sector, Irish-format closing dates and EUR salary.
+- **A4:** CV and cover letter render on A4 (a 1-page sample each). Irish spelling and the no-photo/DOB/nationality rules are in the mode. The fact gate passed on both samples.
+- **Email alerts:** parsers for IrishJobs.ie, Jobs.ie, Indeed, publicjobs.ie and LinkedIn; the `ie-alerts` plugin (saved `.eml` files); the Gmail plugin route documented.
+- **Opt-in JobSpy plugin** (Indeed IE, LinkedIn guest, Glassdoor IE, Google Jobs): built, installed in its own venv, unit-tested, **off**.
+- **Smoke test** (fictional sample CV, isolated data root, outputs deleted): scan 47 Irish jobs → liveness → zero-token evaluation flags → A4 CV + cover → fact gate → tracker → `closing-soon` showed the publicjobs closing date.
+
+### What doesn't (yet)
+- **No A–H LLM evaluation ran** overnight (unattended, no LLM CLI invoked). Run `/career-ops pipeline` in Claude Code.
+- **The JobSpy live run was not executed:** the agent's permission policy refused a live Indeed/LinkedIn scrape. Try it yourself once, deliberately (plugin README).
+- **Not covered directly:** IrishJobs.ie, Jobs.ie, Indeed, Glassdoor, LinkedIn (anti-bot / login), the HSE (client-side app), UCD/UCC/Galway (CoreHR forms) and agencies. These are covered **via email alerts** (`docs/IE_ALERTS.md`).
+- **232 candidate employers have no public ATS board** (Meta, Microsoft, TikTok, the Irish banks and others). They are reachable via alerts and JobSpy only.
+- **publicjobs.ie liveness** reads as `uncertain`, because Oleeo hides Apply behind sign-in. The posting still shows on the board.
+- **Run commands from a `C:\` (uppercase) terminal.** A lowercase `c:\` working directory breaks PDF rendering (Troubleshooting in README-IE).
+
+### Coverage numbers
+- Employers: 551 candidates → **153 verified** · 150 board but no Irish posting · 232 no public board · 7 empty · 9 errors (`docs/IE_COVERAGE.md`).
+- Sources by verdict (`docs/IE_SOURCES.md`):
+  - **providers built:** publicjobs.ie, EURES/JobsIreland
+  - **portals via existing providers:** ESB, DAA, An Post, remote boards (toggle)
+  - **rss/feed:** Lincoln (agency, off)
+  - **email-alerts:** IrishJobs, Jobs.ie, Indeed, LinkedIn, HSE, CoreHR universities, local government, agencies, Coillte, RTÉ
+  - **opt-in plugin:** Indeed, LinkedIn, Glassdoor, Google
+  - **follow-up providers:** gradireland, localgovernmentjobs.ie, RecruitIreland, EURAXESS, HSE JSON, Uisce Éireann
+  - **skip:** Robert Walters, Reperio, Stelfox, HHI (anti-bot / no response)
+
+### Added
+- Providers: `providers/oleeo-ie.mjs`, `providers/eures-ie.mjs`.
+- Plugins: `plugins.local/jobspy-ie/`, `plugins.local/ie-alerts/`.
+- Tests:
+  - `tests/ie-signals.test.mjs` (69)
+  - `tests/ie-alerts.test.mjs` (23)
+  - `tests/ie-jobspy-plugin.test.mjs` (25)
+  - `tests/providers/oleeo-ie.test.mjs` (32)
+  - `tests/providers/eures-ie.test.mjs` (20)
+- **Final full suite:** 27,861 passed, 11 failed.
+  - 8 of the failures are the baseline's own (Windows paths, MiKTeX, web deps, timing).
+  - `help-flag-handled` was caused by the fork and is fixed (passes now).
+  - `status-hooks-writers` and `title-filter-conflicts` timed out under the 20-way parallel load and **pass when run alone**.
+  - No upstream system file was patched (`DECISIONS-IE.md`).
+
+### What you need to do
+1. Open a terminal **in `C:\Study\PythonProjects\JobHunt`** (uppercase `C:`).
+2. Put your **master CV** (PDF/DOCX), your **project write-ups** and (optionally) your **LinkedIn export** in `documents/`.
+3. Run `claude` and say *"Set up my profile from my documents"*. Review and confirm each intake proposal (`cv.md`, `modes/_profile.md`, `article-digest.md`).
+4. Fill every `TODO(owner)` in `config/profile.yml`. **Set `location.work_authorisation`** (e.g. `stamp-1g`, `stamp-4`, `eu-eea-swiss-citizen`, `needs-sponsorship`). Also set `target_roles.primary` and the EUR comp range.
+5. Run `node ie/build-portals.mjs --force` to narrow the scanner to your titles (add `--ni` / `--emea` if you want those).
+6. **Subscribe to alerts** per `docs/IE_ALERTS.md`: IrishJobs.ie, Jobs.ie, Indeed IE, LinkedIn, plus HSE, university and agency alerts as relevant.
+7. Optional: enable **jobspy-ie** after reading `plugins.local/jobspy-ie/README.md` (risks).
+8. Daily: `node scan.mjs`, then `/career-ops pipeline` in Claude, then apply by hand (README-IE §2–3).
+
+### Top 5 next improvements
+1. A **liveness hook for `oleeo-ie`** (a posting still on the board = active), so publicjobs.ie stops reading as `uncertain`.
+2. A **gradireland** provider (graduate roles, server-rendered, `Allow: /`), then **localgovernmentjobs.ie** (all 31 councils).
+3. An **HSE** provider via the JSON endpoint behind about.hse.ie/jobs/job-search.
+4. Resolving more of the 232 unresolved employers: Workday tenants for Irish banks/insurers/pharma (BOI, AIB, Zurich, Takeda, Boston Scientific…) via their careers pages, then `--only … --merge`.
+5. Teaching `ie-signals` to also read the competition **booklet PDF** linked from publicjobs.ie postings (grade, salary scale, eligibility), and wiring the flags into the triage summary.
+
+## Final tests
+`node test-all.mjs`: 27,861 passed, 11 failed. Against the baseline:
+- **Baseline (unchanged):** web pdf write-scope (web deps), doctor-code-root-checks, hermetic-git-env (×2), employers-fold (240 s timeout), followups-lock-path-alias, latex-compile (MiKTeX).
+- **Fork-caused, fixed:** help-flag-handled (the fork CLIs now print help on `--help`). Earlier rounds also caught and fixed main-guard-convention, profile-path-override, rename-contention-family, readme-hitl-markers, url-encoding-surrogate, linear-tag-strip and providers-explicit-only-stanza.
+- **Load timing:** status-hooks-writers and title-filter-conflicts (doctor ETIMEDOUT) fail only under 20-way parallel load and pass alone. suite-data-root-sandbox failed once while the resolver was writing to the repo, and passes alone.
+
 
 ## M0: clone, remotes, install, baseline
 

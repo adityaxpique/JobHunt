@@ -198,6 +198,12 @@ function render(p, { titlesFrom, ni, emea, generated }) {
 }
 
 async function main() {
+  if (process.argv.includes('--help') || process.argv.includes('-h')) {
+    // Usage = this file's header comment.
+    const src = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n');
+    console.log(src.slice(1).filter((l) => l.startsWith('//')).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+    process.exit(0);
+  }
   const resolutionPath = join(IE_DIR, 'data', 'resolution.json');
   const resolution = existsSync(resolutionPath) ? JSON.parse(readFileSync(resolutionPath, 'utf8')) : { results: [], generated: 'never' };
   const manual = loadYaml(readFileSync(join(IE_DIR, 'manual-entries.yml'), 'utf8')) || {};

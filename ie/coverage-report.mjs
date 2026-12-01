@@ -9,6 +9,10 @@ import { fileURLToPath } from 'url';
 import { loadYaml } from '../lib/yaml-document.mjs';
 
 const IE_DIR = dirname(fileURLToPath(import.meta.url));
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1).filter((l) => l.startsWith('//')).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+  process.exit(0);
+}
 const ROOT = dirname(IE_DIR);
 const res = JSON.parse(readFileSync(join(IE_DIR, 'data', 'resolution.json'), 'utf8'));
 const manual = loadYaml(readFileSync(join(IE_DIR, 'manual-entries.yml'), 'utf8')) || {};

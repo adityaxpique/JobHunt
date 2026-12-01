@@ -13,13 +13,17 @@
 // portals.yml is produced by ie/build-portals.mjs (location toggles from
 // config/profile.yml), not copied verbatim.
 
-import { existsSync, copyFileSync, mkdirSync } from 'fs';
+import { existsSync, copyFileSync, mkdirSync, readFileSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
 import { getCareerOpsRoot } from '../path-resolver.mjs';
 
 const IE_DIR = dirname(fileURLToPath(import.meta.url));
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1).filter((l) => l.startsWith('//')).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+  process.exit(0);
+}
 const CODE_ROOT = dirname(IE_DIR);
 const DATA_ROOT = getCareerOpsRoot();
 const args = process.argv.slice(2);

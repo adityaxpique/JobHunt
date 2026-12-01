@@ -196,6 +196,12 @@ function runDiscover(names) {
 }
 
 async function main() {
+  if (process.argv.includes('--help') || process.argv.includes('-h')) {
+    // Usage = this file's header comment.
+    const src = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n');
+    console.log(src.slice(1).filter((l) => l.startsWith('//')).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+    process.exit(0);
+  }
   mkdirSync(join(IE_DIR, 'data'), { recursive: true });
   const cand = loadYaml(readFileSync(CANDIDATES, 'utf8'));
   const seen = new Set();

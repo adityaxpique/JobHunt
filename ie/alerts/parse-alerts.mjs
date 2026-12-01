@@ -213,6 +213,12 @@ export function parseAlert(mail) {
 }
 
 async function main() {
+  if (process.argv.includes('--help') || process.argv.includes('-h')) {
+    // Usage = this file's header comment.
+    const src = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n');
+    console.log(src.slice(1).filter((l) => l.startsWith('//')).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+    process.exit(0);
+  }
   const files = process.argv.slice(2).filter((a) => !a.startsWith('--'));
   if (!files.length) {
     console.error('Usage: node ie/alerts/parse-alerts.mjs <file.eml> [more.eml …] [--json]');

@@ -254,6 +254,12 @@ export function readWorkAuthorisation(profileText) {
 }
 
 async function main() {
+  if (process.argv.includes('--help') || process.argv.includes('-h')) {
+    // Usage = this file's header comment.
+    const src = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n');
+    console.log(src.slice(1).filter((l) => l.startsWith('//')).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+    process.exit(0);
+  }
   const args = process.argv.slice(2);
   const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
   let text = '';
