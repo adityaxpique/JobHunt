@@ -328,3 +328,4 @@ plugins.local/jobspy-ie/__pycache__/
 # Resolver scratch files (regenerated every run)
 ie/data/.discover-*
 !plugins.local/ie-alerts/
+ie/data/*.bak

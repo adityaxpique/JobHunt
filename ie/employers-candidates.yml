@@ -1,0 +1,577 @@
+# Irish employer candidate list (career-ops-ie, fork-local).
+#
+# Input to ie/resolve-ie-employers.mjs. Every candidate is CHECKED, not trusted:
+# a company lands in ie/portals.ie.yml only when its own careers board resolves
+# and currently lists at least one posting in an Irish location (or, for
+# boards that expose no location, is marked unverified in docs/IE_COVERAGE.md).
+#
+# Fields: name (required), aliases (other registry names), website (registrable
+# domain, used by discover-ats), sector (for docs/IE_COVERAGE.md grouping).
+# Sectors: bigtech, irish-scaleup, fintech, consulting, pharma-medtech,
+# semis-hardware, telco-media-energy, gaming, saas, other.
+
+companies:
+  # ── Big tech EMEA hubs ──
+  - { name: Google, website: google.com, sector: bigtech }
+  - { name: Meta, website: meta.com, sector: bigtech }
+  - { name: Microsoft, website: microsoft.com, sector: bigtech }
+  - { name: Amazon, website: amazon.jobs, sector: bigtech }
+  - { name: Apple, website: apple.com, sector: bigtech }
+  - { name: Salesforce, website: salesforce.com, sector: bigtech }
+  - { name: LinkedIn, website: linkedin.com, sector: bigtech }
+  - { name: TikTok, website: tiktok.com, sector: bigtech }
+  - { name: Stripe, website: stripe.com, sector: bigtech }
+  - { name: Workday, website: workday.com, sector: bigtech }
+  - { name: HubSpot, website: hubspot.com, sector: bigtech }
+  - { name: Indeed, website: indeed.com, sector: bigtech }
+  - { name: Pinterest, website: pinterest.com, sector: bigtech }
+  - { name: Dropbox, website: dropbox.com, sector: bigtech }
+  - { name: Zendesk, website: zendesk.com, sector: bigtech }
+  - { name: Etsy, website: etsy.com, sector: bigtech }
+  - { name: Squarespace, website: squarespace.com, sector: bigtech }
+  - { name: Airbnb, website: airbnb.com, sector: bigtech }
+  - { name: Uber, website: uber.com, sector: bigtech }
+  - { name: Shopify, website: shopify.com, sector: bigtech }
+  - { name: Oracle, website: oracle.com, sector: bigtech, boards: ["https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/requisitions"] }
+  - { name: SAP, website: sap.com, sector: bigtech, boards: [{"careers_url": "https://jobs.sap.com/", "provider": "successfactors"}] }
+  - { name: IBM, website: ibm.com, sector: bigtech }
+  - { name: Dell, aliases: [Dell Technologies], website: dell.com, sector: bigtech }
+  - { name: Mastercard, website: mastercard.com, sector: fintech }
+  - { name: Fiserv, website: fiserv.com, sector: fintech }
+  - { name: Visa, website: visa.com, sector: fintech }
+  - { name: PayPal, website: paypal.com, sector: fintech }
+  - { name: eBay, website: ebay.com, sector: bigtech }
+  - { name: X, aliases: [Twitter], website: x.com, sector: bigtech }
+  - { name: Yahoo, website: yahoo.com, sector: bigtech }
+  - { name: Adobe, website: adobe.com, sector: bigtech }
+  - { name: VMware, aliases: [Broadcom], website: broadcom.com, sector: bigtech }
+  - { name: Cisco, website: cisco.com, sector: bigtech }
+  - { name: Hewlett Packard Enterprise, aliases: [HPE], website: hpe.com, sector: bigtech }
+  - { name: HP, website: hp.com, sector: bigtech }
+  - { name: ServiceNow, website: servicenow.com, sector: bigtech }
+  - { name: Okta, website: okta.com, sector: saas }
+  - { name: Twilio, website: twilio.com, sector: saas }
+  - { name: Slack, website: slack.com, sector: saas }
+  - { name: Atlassian, website: atlassian.com, sector: saas }
+  - { name: Datadog, website: datadoghq.com, sector: saas }
+  - { name: Cloudflare, website: cloudflare.com, sector: saas }
+  - { name: MongoDB, website: mongodb.com, sector: saas }
+  - { name: Elastic, website: elastic.co, sector: saas }
+  - { name: Toast, website: toasttab.com, sector: saas }
+  - { name: DoorDash, website: doordash.com, sector: bigtech }
+  - { name: Coinbase, website: coinbase.com, sector: fintech }
+  - { name: Snowflake, website: snowflake.com, sector: saas }
+  - { name: Databricks, website: databricks.com, sector: saas }
+  - { name: Qualtrics, website: qualtrics.com, sector: saas }
+  - { name: Zoom, website: zoom.us, sector: saas }
+  - { name: DocuSign, website: docusign.com, sector: saas }
+  - { name: Autodesk, website: autodesk.com, sector: saas }
+  - { name: Intuit, website: intuit.com, sector: saas }
+  - { name: Wix, website: wix.com, sector: saas }
+  - { name: Zalando, website: zalando.com, sector: bigtech }
+  - { name: Booking.com, website: booking.com, sector: bigtech }
+  - { name: Expedia, website: expediagroup.com, sector: bigtech }
+  - { name: Groupon, website: groupon.com, sector: bigtech }
+  - { name: Yelp, website: yelp.com, sector: bigtech }
+  - { name: Bumble, website: bumble.com, sector: bigtech }
+  - { name: Rapid7, website: rapid7.com, sector: saas }
+  - { name: Proofpoint, website: proofpoint.com, sector: saas }
+  - { name: Mimecast, website: mimecast.com, sector: saas }
+  - { name: CrowdStrike, website: crowdstrike.com, sector: saas }
+  - { name: Palo Alto Networks, website: paloaltonetworks.com, sector: saas }
+  - { name: Trend Micro, website: trendmicro.com, sector: saas }
+  - { name: McAfee, website: mcafee.com, sector: saas }
+  - { name: Fortinet, website: fortinet.com, sector: saas }
+  - { name: Genesys, website: genesys.com, sector: saas }
+  - { name: Zoominfo, website: zoominfo.com, sector: saas }
+  - { name: Udemy, website: udemy.com, sector: saas }
+  - { name: Coursera, website: coursera.org, sector: saas }
+  - { name: Grammarly, website: grammarly.com, sector: saas }
+  - { name: Hootsuite, website: hootsuite.com, sector: saas }
+  - { name: Workiva, website: workiva.com, sector: saas }
+  - { name: Smartsheet, website: smartsheet.com, sector: saas }
+  - { name: Procore, website: procore.com, sector: saas }
+  - { name: Gong, website: gong.io, sector: saas }
+  - { name: Personio, website: personio.com, sector: saas }
+  - { name: Deel, website: deel.com, sector: saas }
+  - { name: Remote, aliases: [Remote.com], website: remote.com, sector: saas }
+  - { name: Fidelity Investments, aliases: [Fidelity], website: fidelity.com, sector: fintech }
+
+  # ── Gaming ──
+  - { name: Riot Games, website: riotgames.com, sector: gaming }
+  - { name: Electronic Arts, aliases: [EA], website: ea.com, sector: gaming }
+  - { name: Activision Blizzard, aliases: [Blizzard Entertainment, Activision], website: activisionblizzard.com, sector: gaming }
+  - { name: Keywords Studios, website: keywordsstudios.com, sector: gaming }
+  - { name: Romero Games, website: romerogames.ie, sector: gaming }
+  - { name: Jagex, website: jagex.com, sector: gaming }
+  - { name: Zynga, website: zynga.com, sector: gaming }
+  - { name: Big Fish Games, website: bigfishgames.com, sector: gaming }
+  - { name: DemonWare, website: demonware.net, sector: gaming }
+  - { name: Kinzen, website: kinzen.com, sector: irish-scaleup }
+
+  # ── Irish-founded scale-ups and startups ──
+  - { name: Intercom, website: intercom.com, sector: irish-scaleup }
+  - { name: Fenergo, website: fenergo.com, sector: irish-scaleup }
+  - { name: Wayflyer, website: wayflyer.com, sector: irish-scaleup }
+  - { name: Flipdish, website: flipdish.com, sector: irish-scaleup }
+  - { name: Tines, website: tines.com, sector: irish-scaleup }
+  - { name: Workhuman, website: workhuman.com, sector: irish-scaleup }
+  - { name: Version 1, website: version1.com, sector: consulting }
+  - { name: Kitman Labs, website: kitmanlabs.com, sector: irish-scaleup }
+  - { name: LetsGetChecked, website: letsgetchecked.com, sector: irish-scaleup }
+  - { name: Teamwork, aliases: [Teamwork.com], website: teamwork.com, sector: irish-scaleup }
+  - { name: Manna, website: manna.aero, sector: irish-scaleup }
+  - { name: Evervault, website: evervault.com, sector: irish-scaleup }
+  - { name: CarTrawler, website: cartrawler.com, sector: irish-scaleup }
+  - { name: Fonoa, website: fonoa.com, sector: irish-scaleup }
+  - { name: Glofox, website: glofox.com, sector: irish-scaleup }
+  - { name: Tray.io, aliases: [Tray.ai, Tray], website: tray.ai, sector: saas }
+  - { name: Phorest, website: phorest.com, sector: irish-scaleup }
+  - { name: Nuritas, website: nuritas.com, sector: irish-scaleup }
+  - { name: Xero, website: xero.com, sector: saas }
+  - { name: Clio, website: clio.com, sector: saas }
+  - { name: Payroll, website: payroll.ie, sector: irish-scaleup }
+  - { name: Swoop Funding, website: swoopfunding.com, sector: irish-scaleup }
+  - { name: Trustap, website: trustap.com, sector: irish-scaleup }
+  - { name: Cubic Telecom, website: cubictelecom.com, sector: irish-scaleup }
+  - { name: Fexco, website: fexco.com, sector: fintech }
+  - { name: Learnosity, website: learnosity.com, sector: irish-scaleup }
+  - { name: Soapbox Labs, website: soapboxlabs.com, sector: irish-scaleup }
+  - { name: Wrkit, website: wrkit.com, sector: irish-scaleup }
+  - { name: Zendr, website: zendr.ie, sector: irish-scaleup }
+  - { name: Cainthus, website: cainthus.com, sector: irish-scaleup }
+  - { name: Hostelworld, website: hostelworld.com, sector: irish-scaleup }
+  - { name: Daft, aliases: [Daft.ie, DoneDeal, Distilled], website: distilled.ie, sector: irish-scaleup }
+  - { name: Distilled, website: distilled.ie, sector: irish-scaleup }
+  - { name: Bizimply, website: bizimply.com, sector: irish-scaleup }
+  - { name: Boxever, website: boxever.com, sector: irish-scaleup }
+  - { name: Clearscore, website: clearscore.com, sector: fintech, boards: ["https://job-boards.eu.greenhouse.io/clearscoretechnologylimited"] }
+  - { name: Payzone, website: payzone.ie, sector: fintech }
+  - { name: Nium, website: nium.com, sector: fintech }
+  - { name: Vela Games, website: velagames.com, sector: gaming }
+  - { name: Overstory, website: overstory.com, sector: irish-scaleup }
+  - { name: Ding, website: ding.com, sector: irish-scaleup }
+  - { name: Movidius, website: movidius.com, sector: semis-hardware }
+  - { name: Equal1, website: equal1.com, sector: semis-hardware }
+  - { name: Provizio, website: provizio.ai, sector: semis-hardware }
+  - { name: Volograms, website: volograms.com, sector: irish-scaleup }
+  - { name: Pilot Photonics, website: pilotphotonics.com, sector: semis-hardware }
+  - { name: Rockley Photonics, website: rockleyphotonics.com, sector: semis-hardware }
+  - { name: ChangeX, website: changex.org, sector: irish-scaleup }
+  - { name: Buymie, website: buymie.com, sector: irish-scaleup }
+  - { name: Zipp, aliases: [Zippi], website: zipp.ie, sector: irish-scaleup }
+  - { name: Wayleadr, website: wayleadr.com, sector: irish-scaleup }
+  - { name: Akkure Genomics, website: akkuregenomics.com, sector: irish-scaleup }
+  - { name: Siren, website: siren.io, sector: irish-scaleup }
+  - { name: Altada, website: altada.ai, sector: irish-scaleup }
+  - { name: Xtremepush, website: xtremepush.com, sector: irish-scaleup }
+  - { name: Mobacar, website: mobacar.com, sector: irish-scaleup }
+  - { name: Strongroom AI, website: strongroom.ai, sector: irish-scaleup }
+  - { name: Votee, website: votee.ie, sector: irish-scaleup }
+  - { name: Joyn, website: joyn.ie, sector: irish-scaleup }
+  - { name: Huckletree, website: huckletree.com, sector: irish-scaleup }
+  - { name: ProfitPlus, website: profitplus.ie, sector: irish-scaleup }
+  - { name: Fineos, website: fineos.com, sector: irish-scaleup }
+  - { name: Openet, website: openet.com, sector: irish-scaleup }
+  - { name: Datalex, website: datalex.com, sector: irish-scaleup }
+  - { name: Globoforce, website: globoforce.com, sector: irish-scaleup }
+  - { name: Poppulo, website: poppulo.com, sector: irish-scaleup }
+  - { name: Qualio, website: qualio.com, sector: irish-scaleup }
+  - { name: Payslip, website: payslip.com, sector: irish-scaleup }
+  - { name: Sonru, website: sonru.com, sector: irish-scaleup }
+  - { name: Clanwilliam, website: clanwilliamgroup.com, sector: irish-scaleup }
+  - { name: Aspect Software, website: aspect.com, sector: saas }
+  - { name: VideoElephant, website: videoelephant.com, sector: irish-scaleup }
+  - { name: Gamma, aliases: [Gamma Analytics], website: gamma.ie, sector: irish-scaleup }
+  - { name: Taxamo, website: taxamo.com, sector: fintech }
+  - { name: TransferMate, website: transfermate.com, sector: fintech }
+  - { name: Circit, website: circit.io, sector: fintech }
+  - { name: Fire Financial Services, aliases: [Fire.com], website: fire.com, sector: fintech }
+  - { name: Inscribe, website: inscribe.ai, sector: fintech }
+  - { name: Payments Engine, website: paymentsengine.com, sector: fintech }
+  - { name: Bink, website: bink.com, sector: fintech }
+  - { name: Toggle, website: toggle.ai, sector: fintech }
+  - { name: Bank of Ireland, website: bankofireland.com, sector: fintech }
+  - { name: AIB, aliases: [Allied Irish Banks], website: aib.ie, sector: fintech }
+  - { name: PTSB, aliases: [Permanent TSB], website: ptsb.ie, sector: fintech }
+  - { name: Revolut, website: revolut.com, sector: fintech }
+  - { name: N26, website: n26.com, sector: fintech }
+  - { name: Bunq, website: bunq.com, sector: fintech }
+  - { name: Citi, aliases: [Citigroup, Citibank], website: citi.com, sector: fintech }
+  - { name: JPMorgan Chase, aliases: [JPMorgan, J.P. Morgan], website: jpmorganchase.com, sector: fintech, boards: ["https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/requisitions"] }
+  - { name: State Street, website: statestreet.com, sector: fintech }
+  - { name: BNY, aliases: [BNY Mellon], website: bny.com, sector: fintech }
+  - { name: Northern Trust, website: northerntrust.com, sector: fintech }
+  - { name: Susquehanna International Group, aliases: [SIG, Susquehanna], website: sig.com, sector: fintech }
+  - { name: Optiver, website: optiver.com, sector: fintech }
+  - { name: Davy, aliases: [J&E Davy], website: davy.ie, sector: fintech }
+  - { name: Goldman Sachs, website: goldmansachs.com, sector: fintech }
+  - { name: Morgan Stanley, website: morganstanley.com, sector: fintech }
+  - { name: Barclays, website: barclays.com, sector: fintech }
+  - { name: BlackRock, website: blackrock.com, sector: fintech }
+  - { name: Bank of America, website: bankofamerica.com, sector: fintech }
+  - { name: Deutsche Bank, website: db.com, sector: fintech }
+  - { name: HSBC, website: hsbc.com, sector: fintech }
+  - { name: Société Générale, aliases: [Societe Generale], website: societegenerale.com, sector: fintech }
+  - { name: BNP Paribas, website: bnpparibas.com, sector: fintech }
+  - { name: Citadel, website: citadel.com, sector: fintech }
+  - { name: Jane Street, website: janestreet.com, sector: fintech }
+  - { name: Flutter Entertainment, aliases: [Flutter, Paddy Power, Betfair, FanDuel], website: flutter.com, sector: fintech }
+  - { name: Paddy Power, website: paddypower.com, sector: fintech }
+  - { name: Bet365, website: bet365.com, sector: fintech }
+  - { name: Kaseya, website: kaseya.com, sector: saas }
+  - { name: Global Payments, website: globalpayments.com, sector: fintech }
+  - { name: Elavon, website: elavon.com, sector: fintech }
+  - { name: Worldpay, website: worldpay.com, sector: fintech }
+  - { name: SS&C Technologies, aliases: [SS&C], website: ssctech.com, sector: fintech }
+  - { name: Clearstream, website: clearstream.com, sector: fintech }
+  - { name: Euronext, website: euronext.com, sector: fintech }
+  - { name: Aon, website: aon.com, sector: fintech }
+  - { name: Zurich Insurance, aliases: [Zurich], website: zurich.com, sector: fintech }
+  - { name: Irish Life, website: irishlife.ie, sector: fintech }
+  - { name: Allianz, website: allianz.com, sector: fintech }
+  - { name: AXA, website: axa.com, sector: fintech }
+  - { name: Aviva, website: aviva.com, sector: fintech }
+  - { name: FBD Insurance, website: fbd.ie, sector: fintech }
+  - { name: Chubb, website: chubb.com, sector: fintech }
+  - { name: MetLife, website: metlife.com, sector: fintech }
+  - { name: Willis Towers Watson, aliases: [WTW], website: wtwco.com, sector: fintech }
+  - { name: Marsh McLennan, aliases: [Marsh], website: marshmclennan.com, sector: fintech }
+  - { name: Avolon, website: avolon.aero, sector: fintech }
+  - { name: AerCap, website: aercap.com, sector: fintech }
+  - { name: SMBC Aviation Capital, website: smbc.aero, sector: fintech }
+  - { name: Carne Group, website: carnegroup.com, sector: fintech }
+  - { name: Apex Group, website: apexgroup.com, sector: fintech }
+  - { name: Stripe Payments Europe, website: stripe.com, sector: fintech }
+  - { name: Square, aliases: [Block], website: block.xyz, sector: fintech }
+  - { name: Wise, website: wise.com, sector: fintech }
+  - { name: Klarna, website: klarna.com, sector: fintech }
+  - { name: Kraken, website: kraken.com, sector: fintech }
+  - { name: Gemini, website: gemini.com, sector: fintech }
+  - { name: Chainalysis, website: chainalysis.com, sector: fintech }
+  - { name: Ripple, website: ripple.com, sector: fintech }
+
+  # ── Consulting and services ──
+  - { name: Accenture, website: accenture.com, sector: consulting }
+  - { name: Deloitte, website: deloitte.com, sector: consulting }
+  - { name: PwC, website: pwc.com, sector: consulting }
+  - { name: EY, aliases: [Ernst & Young], website: ey.com, sector: consulting }
+  - { name: KPMG, website: kpmg.com, sector: consulting }
+  - { name: Grant Thornton, website: grantthornton.ie, sector: consulting }
+  - { name: BearingPoint, website: bearingpoint.com, sector: consulting }
+  - { name: Cognizant, website: cognizant.com, sector: consulting, boards: ["https://careers.smartrecruiters.com/CognizantTechnologies2"] }
+  - { name: Infosys, website: infosys.com, sector: consulting }
+  - { name: TCS, aliases: [Tata Consultancy Services], website: tcs.com, sector: consulting }
+  - { name: Capgemini, website: capgemini.com, sector: consulting }
+  - { name: Kainos, website: kainos.com, sector: consulting }
+  - { name: Wipro, website: wipro.com, sector: consulting }
+  - { name: HCLTech, aliases: [HCL Technologies], website: hcltech.com, sector: consulting }
+  - { name: Mazars, aliases: [Forvis Mazars], website: mazars.ie, sector: consulting }
+  - { name: BDO, website: bdo.ie, sector: consulting }
+  - { name: McKinsey & Company, aliases: [McKinsey], website: mckinsey.com, sector: consulting }
+  - { name: Boston Consulting Group, aliases: [BCG], website: bcg.com, sector: consulting }
+  - { name: Bain & Company, website: bain.com, sector: consulting }
+  - { name: Slalom, website: slalom.com, sector: consulting }
+  - { name: Thoughtworks, website: thoughtworks.com, sector: consulting }
+  - { name: Endava, website: endava.com, sector: consulting }
+  - { name: Globant, website: globant.com, sector: consulting }
+  - { name: EPAM Systems, aliases: [EPAM], website: epam.com, sector: consulting }
+  - { name: NTT Data, website: nttdata.com, sector: consulting }
+  - { name: Fujitsu, website: fujitsu.com, sector: consulting }
+  - { name: DXC Technology, website: dxc.com, sector: consulting }
+  - { name: Unisys, website: unisys.com, sector: consulting }
+  - { name: Expleo, website: expleogroup.com, sector: consulting }
+  - { name: Ammeon, website: ammeon.com, sector: consulting }
+  - { name: Daon, website: daon.com, sector: saas }
+  - { name: ESRI Ireland, website: esri-ireland.ie, sector: consulting }
+  - { name: Arup, website: arup.com, sector: consulting }
+  - { name: Jacobs, website: jacobs.com, sector: consulting }
+  - { name: AECOM, website: aecom.com, sector: consulting }
+  - { name: Mercer, website: mercer.com, sector: consulting }
+  - { name: Ericsson, website: ericsson.com, sector: telco-media-energy }
+  - { name: Nokia, website: nokia.com, sector: telco-media-energy }
+  - { name: Huawei, website: huawei.com, sector: telco-media-energy, boards: ["https://careers.smartrecruiters.com/huaweitechnologies2"] }
+  - { name: Amdocs, website: amdocs.com, sector: telco-media-energy }
+
+  # ── Pharma, medtech, semis ──
+  - { name: Pfizer, website: pfizer.com, sector: pharma-medtech }
+  - { name: Johnson & Johnson, aliases: [J&J], website: jnj.com, sector: pharma-medtech }
+  - { name: Medtronic, website: medtronic.com, sector: pharma-medtech }
+  - { name: Boston Scientific, website: bostonscientific.com, sector: pharma-medtech }
+  - { name: Stryker, website: stryker.com, sector: pharma-medtech }
+  - { name: Abbott, website: abbott.com, sector: pharma-medtech }
+  - { name: MSD, aliases: [Merck], website: msd.com, sector: pharma-medtech }
+  - { name: Eli Lilly, aliases: [Lilly], website: lilly.com, sector: pharma-medtech }
+  - { name: Regeneron, website: regeneron.com, sector: pharma-medtech }
+  - { name: ICON, aliases: [ICON plc], website: iconplc.com, sector: pharma-medtech }
+  - { name: Amgen, website: amgen.com, sector: pharma-medtech }
+  - { name: Takeda, website: takeda.com, sector: pharma-medtech }
+  - { name: AbbVie, website: abbvie.com, sector: pharma-medtech }
+  - { name: Novartis, website: novartis.com, sector: pharma-medtech }
+  - { name: GSK, website: gsk.com, sector: pharma-medtech }
+  - { name: Sanofi, website: sanofi.com, sector: pharma-medtech }
+  - { name: AstraZeneca, website: astrazeneca.com, sector: pharma-medtech }
+  - { name: Bristol Myers Squibb, aliases: [BMS], website: bms.com, sector: pharma-medtech }
+  - { name: Alexion, website: alexion.com, sector: pharma-medtech }
+  - { name: Jazz Pharmaceuticals, website: jazzpharma.com, sector: pharma-medtech }
+  - { name: Horizon Therapeutics, website: horizontherapeutics.com, sector: pharma-medtech }
+  - { name: Mallinckrodt, website: mallinckrodt.com, sector: pharma-medtech }
+  - { name: Perrigo, website: perrigo.com, sector: pharma-medtech }
+  - { name: Allergan, website: allergan.com, sector: pharma-medtech }
+  - { name: Becton Dickinson, aliases: [BD], website: bd.com, sector: pharma-medtech }
+  - { name: Baxter, website: baxter.com, sector: pharma-medtech }
+  - { name: Zimmer Biomet, website: zimmerbiomet.com, sector: pharma-medtech }
+  - { name: Cook Medical, website: cookmedical.com, sector: pharma-medtech }
+  - { name: Teleflex, website: teleflex.com, sector: pharma-medtech }
+  - { name: ResMed, website: resmed.com, sector: pharma-medtech }
+  - { name: Edwards Lifesciences, website: edwards.com, sector: pharma-medtech }
+  - { name: Integra LifeSciences, website: integralife.com, sector: pharma-medtech }
+  - { name: Hollister, website: hollister.com, sector: pharma-medtech }
+  - { name: Viatris, website: viatris.com, sector: pharma-medtech }
+  - { name: Grifols, website: grifols.com, sector: pharma-medtech }
+  - { name: West Pharmaceutical Services, website: westpharma.com, sector: pharma-medtech }
+  - { name: Thermo Fisher Scientific, aliases: [Thermo Fisher], website: thermofisher.com, sector: pharma-medtech }
+  - { name: Danaher, website: danaher.com, sector: pharma-medtech }
+  - { name: Siemens Healthineers, website: siemens-healthineers.com, sector: pharma-medtech }
+  - { name: Philips, website: philips.com, sector: pharma-medtech }
+  - { name: Fresenius Kabi, website: fresenius-kabi.com, sector: pharma-medtech }
+  - { name: Charles River Laboratories, website: criver.com, sector: pharma-medtech }
+  - { name: Parexel, website: parexel.com, sector: pharma-medtech }
+  - { name: IQVIA, website: iqvia.com, sector: pharma-medtech }
+  - { name: Syneos Health, website: syneoshealth.com, sector: pharma-medtech }
+  - { name: Veeva Systems, website: veeva.com, sector: saas }
+  - { name: Kerry Group, website: kerry.com, sector: other }
+  - { name: Intel, website: intel.com, sector: semis-hardware }
+  - { name: Analog Devices, website: analog.com, sector: semis-hardware }
+  - { name: Qualcomm, website: qualcomm.com, sector: semis-hardware }
+  - { name: Xilinx, aliases: [AMD], website: amd.com, sector: semis-hardware }
+  - { name: NVIDIA, website: nvidia.com, sector: semis-hardware }
+  - { name: Arm, website: arm.com, sector: semis-hardware }
+  - { name: Synopsys, website: synopsys.com, sector: semis-hardware }
+  - { name: Cadence Design Systems, website: cadence.com, sector: semis-hardware }
+  - { name: Microchip Technology, website: microchip.com, sector: semis-hardware }
+  - { name: ON Semiconductor, aliases: [onsemi], website: onsemi.com, sector: semis-hardware }
+  - { name: Infineon, website: infineon.com, sector: semis-hardware }
+  - { name: NXP Semiconductors, website: nxp.com, sector: semis-hardware }
+  - { name: Renesas, website: renesas.com, sector: semis-hardware, boards: ["https://careers.smartrecruiters.com/renesaselectronics"] }
+  - { name: Skyworks Solutions, website: skyworksinc.com, sector: semis-hardware }
+  - { name: Marvell, website: marvell.com, sector: semis-hardware }
+  - { name: Western Digital, website: westerndigital.com, sector: semis-hardware }
+  - { name: Seagate, website: seagate.com, sector: semis-hardware }
+  - { name: Lam Research, website: lamresearch.com, sector: semis-hardware }
+  - { name: Applied Materials, website: appliedmaterials.com, sector: semis-hardware }
+  - { name: Keysight, website: keysight.com, sector: semis-hardware }
+  - { name: Valeo, website: valeo.com, sector: semis-hardware }
+  - { name: Bosch, website: bosch.com, sector: semis-hardware }
+  - { name: Siemens, website: siemens.com, sector: semis-hardware }
+  - { name: Schneider Electric, website: se.com, sector: semis-hardware }
+  - { name: Johnson Controls, website: johnsoncontrols.com, sector: semis-hardware }
+  - { name: Eaton, website: eaton.com, sector: semis-hardware }
+  - { name: Honeywell, website: honeywell.com, sector: semis-hardware }
+  - { name: Trane Technologies, website: tranetechnologies.com, sector: semis-hardware }
+  - { name: Collins Aerospace, website: collinsaerospace.com, sector: semis-hardware }
+  - { name: Lufthansa Technik, website: lufthansa-technik.com, sector: semis-hardware }
+  - { name: Garmin, website: garmin.com, sector: semis-hardware }
+  - { name: Logitech, website: logitech.com, sector: semis-hardware }
+  - { name: Tesla, website: tesla.com, sector: semis-hardware }
+
+  # ── Telco, media, energy and other large Irish employers ──
+  - { name: Eir, website: eir.ie, sector: telco-media-energy }
+  - { name: Vodafone, website: vodafone.com, sector: telco-media-energy }
+  - { name: Three, aliases: [Three Ireland, CK Hutchison], website: three.ie, sector: telco-media-energy }
+  - { name: Virgin Media, website: virginmedia.ie, sector: telco-media-energy }
+  - { name: Sky, website: sky.com, sector: telco-media-energy }
+  - { name: ESB, aliases: [ESB Group], website: esb.ie, sector: telco-media-energy }
+  - { name: Bord Gáis Energy, aliases: [Bord Gais Energy, Centrica], website: bordgaisenergy.ie, sector: telco-media-energy }
+  - { name: Energia, website: energia.ie, sector: telco-media-energy }
+  - { name: SSE Airtricity, aliases: [SSE], website: sse.com, sector: telco-media-energy }
+  - { name: EirGrid, website: eirgrid.ie, sector: telco-media-energy }
+  - { name: Gas Networks Ireland, website: gasnetworks.ie, sector: telco-media-energy }
+  - { name: Uisce Éireann, aliases: [Irish Water], website: water.ie, sector: telco-media-energy }
+  - { name: Bord na Móna, aliases: [Bord na Mona], website: bordnamona.ie, sector: telco-media-energy }
+  - { name: Coillte, website: coillte.ie, sector: telco-media-energy }
+  - { name: Ryanair, website: ryanair.com, sector: other }
+  - { name: Aer Lingus, website: aerlingus.com, sector: other }
+  - { name: CRH, website: crh.com, sector: other }
+  - { name: Glanbia, website: glanbia.com, sector: other }
+  - { name: Smurfit Westrock, aliases: [Smurfit Kappa], website: smurfitwestrock.com, sector: other }
+  - { name: RTÉ, aliases: [RTE], website: rte.ie, sector: telco-media-energy }
+  - { name: An Post, website: anpost.com, sector: other }
+  - { name: DAA, aliases: [daa, Dublin Airport], website: daa.ie, sector: other }
+  - { name: Irish Rail, aliases: [Iarnród Éireann], website: irishrail.ie, sector: other }
+  - { name: Dublin Bus, website: dublinbus.ie, sector: other }
+  - { name: Transdev, website: transdev.com, sector: other }
+  - { name: Kingspan, website: kingspan.com, sector: other, boards: ["https://careers.smartrecruiters.com/KingspanEnergy"] }
+  - { name: DCC, website: dcc.ie, sector: other }
+  - { name: Primark, website: primark.com, sector: other }
+  - { name: Musgrave, website: musgravegroup.com, sector: other }
+  - { name: Dunnes Stores, website: dunnesstores.com, sector: other }
+  - { name: Tesco, website: tesco.com, sector: other }
+  - { name: Lidl, website: lidl.ie, sector: other }
+  - { name: Aldi, website: aldi.ie, sector: other, boards: ["https://careers.smartrecruiters.com/ALDIStores"] }
+  - { name: Diageo, website: diageo.com, sector: other }
+  - { name: Irish Distillers, aliases: [Pernod Ricard], website: irishdistillers.ie, sector: other }
+  - { name: Heineken, website: theheinekencompany.com, sector: other }
+  - { name: Ornua, website: ornua.com, sector: other }
+  - { name: Dawn Meats, website: dawnmeats.com, sector: other }
+  - { name: Greencore, website: greencore.com, sector: other }
+  - { name: ABP Food Group, website: abpfoodgroup.com, sector: other, boards: ["https://careers.smartrecruiters.com/ABPFoodGroupAndAffiliates"] }
+  - { name: Fastway Couriers, website: fastway.ie, sector: other }
+  - { name: DHL, website: dhl.com, sector: other }
+  - { name: Irish Times, aliases: [The Irish Times], website: irishtimes.com, sector: telco-media-energy }
+  - { name: Mediahuis, website: mediahuis.ie, sector: telco-media-energy }
+  - { name: Storyful, website: storyful.com, sector: telco-media-energy }
+  - { name: Spotify, website: spotify.com, sector: bigtech }
+  - { name: Netflix, website: netflix.com, sector: bigtech }
+  - { name: Bloomberg, website: bloomberg.com, sector: fintech }
+  - { name: Reuters, aliases: [Thomson Reuters], website: thomsonreuters.com, sector: telco-media-energy }
+  - { name: Wolters Kluwer, website: wolterskluwer.com, sector: saas }
+  - { name: RELX, aliases: [Elsevier, LexisNexis], website: relx.com, sector: saas }
+  - { name: Experian, website: experian.com, sector: fintech }
+  - { name: Equifax, website: equifax.com, sector: fintech }
+  - { name: TransUnion, website: transunion.com, sector: fintech }
+  - { name: Sage, website: sage.com, sector: saas }
+  - { name: Fidelity International, website: fidelityinternational.com, sector: fintech }
+  - { name: Vanguard, website: vanguard.com, sector: fintech }
+  - { name: Schroders, website: schroders.com, sector: fintech }
+  - { name: Pramerica, aliases: [Prudential Financial], website: pramerica.ie, sector: fintech }
+  - { name: Liberty IT, aliases: [Liberty Mutual], website: liberty-it.co.uk, sector: fintech }
+  - { name: Allstate, website: allstate.com, sector: fintech }
+  - { name: Optum, aliases: [UnitedHealth Group], website: optum.com, sector: pharma-medtech }
+  - { name: Cerner, aliases: [Oracle Health], website: oracle.com, sector: pharma-medtech }
+  - { name: Siemens EDA, website: siemens.com, sector: semis-hardware }
+  - { name: Meta Reality Labs, aliases: [Oculus], website: meta.com, sector: bigtech }
+  - { name: Amazon Web Services, aliases: [AWS], website: aws.amazon.com, sector: bigtech }
+  - { name: Hubspot Dublin, website: hubspot.com, sector: bigtech }
+  - { name: Snap, aliases: [Snap Inc.], website: snap.com, sector: bigtech }
+  - { name: Reddit, website: reddit.com, sector: bigtech }
+  - { name: Dataminr, website: dataminr.com, sector: saas }
+  - { name: Fenergo Dublin, website: fenergo.com, sector: irish-scaleup }
+  - { name: Abtran, aliases: [Fexco Abtran], website: abtran.com, sector: other }
+  - { name: Sitel, aliases: [Foundever], website: foundever.com, sector: other }
+  - { name: Teleperformance, website: teleperformance.com, sector: other }
+  - { name: TaskUs, website: taskus.com, sector: other }
+  - { name: Covalen, website: covalen.com, sector: other }
+  - { name: CPL Solutions, website: cpl.com, sector: other }
+  - { name: Accenture Song, website: accenture.com, sector: consulting }
+  - { name: Bending Spoons, website: bendingspoons.com, sector: saas }
+  - { name: Canva, website: canva.com, sector: saas }
+  - { name: Notion, website: notion.so, sector: saas }
+  - { name: Miro, website: miro.com, sector: saas }
+  - { name: Rippling, website: rippling.com, sector: saas }
+  - { name: Gusto, website: gusto.com, sector: saas }
+  - { name: Plaid, website: plaid.com, sector: fintech }
+  - { name: Brex, website: brex.com, sector: fintech }
+  - { name: Ramp, website: ramp.com, sector: fintech }
+  - { name: Checkout.com, website: checkout.com, sector: fintech }
+  - { name: Adyen, website: adyen.com, sector: fintech }
+  - { name: Mollie, website: mollie.com, sector: fintech }
+  - { name: Marqeta, website: marqeta.com, sector: fintech }
+  - { name: Airwallex, website: airwallex.com, sector: fintech }
+  - { name: Sumup, aliases: [SumUp], website: sumup.com, sector: fintech }
+  - { name: Paysafe, website: paysafe.com, sector: fintech }
+  - { name: Nuvei, website: nuvei.com, sector: fintech }
+  - { name: Fiserv Clover, website: clover.com, sector: fintech }
+  - { name: Zalando Dublin, website: zalando.com, sector: bigtech }
+  - { name: Huawei Ireland Research Centre, website: huawei.com, sector: telco-media-energy }
+  - { name: Fujitsu Ireland, website: fujitsu.com, sector: consulting }
+  - { name: Pega, aliases: [Pegasystems], website: pega.com, sector: saas }
+  - { name: Fidelity National Information Services, aliases: [FIS], website: fisglobal.com, sector: fintech }
+  - { name: Broadridge, website: broadridge.com, sector: fintech }
+  - { name: Murex, website: murex.com, sector: fintech }
+  - { name: Calypso, aliases: [Adenza], website: adenza.com, sector: fintech }
+  - { name: Finastra, website: finastra.com, sector: fintech }
+  - { name: Temenos, website: temenos.com, sector: fintech }
+  - { name: nCino, website: ncino.com, sector: fintech }
+  - { name: Riverbed, website: riverbed.com, sector: saas }
+  - { name: Citrix, aliases: [Cloud Software Group], website: cloud.com, sector: saas }
+  - { name: Commvault, website: commvault.com, sector: saas }
+  - { name: NetApp, website: netapp.com, sector: saas }
+  - { name: Pure Storage, website: purestorage.com, sector: saas }
+  - { name: Nutanix, website: nutanix.com, sector: saas }
+  - { name: Red Hat, website: redhat.com, sector: saas }
+  - { name: SUSE, website: suse.com, sector: saas }
+  - { name: Canonical, website: canonical.com, sector: saas }
+  - { name: GitLab, website: gitlab.com, sector: saas }
+  - { name: GitHub, website: github.com, sector: saas }
+  - { name: JetBrains, website: jetbrains.com, sector: saas }
+  - { name: Unity, website: unity.com, sector: gaming }
+  - { name: Epic Games, website: epicgames.com, sector: gaming }
+  - { name: Ubisoft, website: ubisoft.com, sector: gaming }
+  - { name: King, website: king.com, sector: gaming }
+  - { name: Playtika, website: playtika.com, sector: gaming }
+  - { name: Scopely, website: scopely.com, sector: gaming }
+  - { name: Kaizen Gaming, website: kaizengaming.com, sector: gaming }
+  - { name: PokerStars, aliases: [Flutter], website: pokerstars.com, sector: gaming }
+  - { name: Microsoft Gaming, website: microsoft.com, sector: gaming }
+
+  # ── Batch 2 (added after the first resolution pass) ──
+  - { name: Wayfair, website: wayfair.com, sector: bigtech }
+  - { name: SolarWinds, website: solarwinds.com, sector: saas }
+  - { name: Malwarebytes, website: malwarebytes.com, sector: saas }
+  - { name: Workvivo, website: workvivo.com, sector: irish-scaleup }
+  - { name: Nory, website: nory.ai, sector: irish-scaleup }
+  - { name: Sophos, website: sophos.com, sector: saas }
+  - { name: Ancestry, website: ancestry.com, sector: bigtech }
+  - { name: Asana, website: asana.com, sector: saas }
+  - { name: Tenable, website: tenable.com, sector: saas }
+  - { name: Viasat, website: viasat.com, sector: semis-hardware }
+  - { name: Monzo, website: monzo.com, sector: fintech }
+  - { name: Robinhood, website: robinhood.com, sector: fintech }
+  - { name: TrueLayer, website: truelayer.com, sector: fintech }
+  - { name: Hubspot Ireland, aliases: [HubSpot], website: hubspot.com, sector: bigtech }
+  - { name: Qualys, website: qualys.com, sector: saas }
+  - { name: Gitlab Ireland, aliases: [GitLab], website: gitlab.com, sector: saas }
+  - { name: PagerDuty, website: pagerduty.com, sector: saas }
+  - { name: Zscaler, website: zscaler.com, sector: saas }
+  - { name: Fastly, website: fastly.com, sector: saas }
+  - { name: Coupa, website: coupa.com, sector: saas }
+  - { name: Medallia, website: medallia.com, sector: saas }
+  - { name: Zuora, website: zuora.com, sector: saas }
+  - { name: Braze, website: braze.com, sector: saas }
+  - { name: Amplitude, website: amplitude.com, sector: saas }
+  - { name: Contentful, website: contentful.com, sector: saas }
+  - { name: Algolia, website: algolia.com, sector: saas }
+  - { name: Sumo Logic, website: sumologic.com, sector: saas }
+  - { name: New Relic, website: newrelic.com, sector: saas }
+  - { name: Dynatrace, website: dynatrace.com, sector: saas }
+  - { name: Splunk, website: splunk.com, sector: saas }
+  - { name: Box, website: box.com, sector: saas }
+  - { name: Lyft, website: lyft.com, sector: bigtech }
+  - { name: Instacart, website: instacart.com, sector: bigtech }
+  - { name: Roblox, website: roblox.com, sector: gaming }
+  - { name: Discord, website: discord.com, sector: bigtech }
+  - { name: Duolingo, website: duolingo.com, sector: saas }
+  - { name: Wealthsimple, website: wealthsimple.com, sector: fintech }
+  - { name: Hudson River Trading, website: hudsonrivertrading.com, sector: fintech }
+  - { name: Virtu Financial, website: virtu.com, sector: fintech }
+  - { name: IMC Trading, website: imc.com, sector: fintech }
+  - { name: Flow Traders, website: flowtraders.com, sector: fintech }
+  - { name: Tower Research Capital, website: tower-research.com, sector: fintech }
+  - { name: Two Sigma, website: twosigma.com, sector: fintech }
+  - { name: G-Research, website: gresearch.com, sector: fintech }
+  - { name: Kinsale Capital, website: kinsalecapitalgroup.com, sector: fintech }
+  - { name: Aryza, website: aryza.com, sector: irish-scaleup }
+  - { name: Arkphire, website: arkphire.com, sector: irish-scaleup }
+  - { name: Pulsate, website: pulsatehq.com, sector: irish-scaleup }
+  - { name: Bidx1, website: bidx1.com, sector: irish-scaleup }
+  - { name: Wrike, website: wrike.com, sector: saas }
+  - { name: Zalando SE, aliases: [Zalando], website: zalando.com, sector: bigtech }
+  - { name: Udacity, website: udacity.com, sector: saas }
+  - { name: Hopin, website: hopin.com, sector: saas }
+  - { name: Personio SE, aliases: [Personio], website: personio.com, sector: saas }
+  - { name: Fiserv Ireland, aliases: [Fiserv], website: fiserv.com, sector: fintech }
+  - { name: Equinix, website: equinix.com, sector: saas }
+  - { name: Digital Realty, website: digitalrealty.com, sector: saas }
+  - { name: CyrusOne, website: cyrusone.com, sector: saas }
+  - { name: Kaseya Ireland, aliases: [Kaseya], website: kaseya.com, sector: saas }
+  - { name: Shutterstock, website: shutterstock.com, sector: saas }
+  - { name: Vimeo, website: vimeo.com, sector: saas }
+  - { name: Eventbrite, website: eventbrite.com, sector: saas }
+  - { name: Taxfix, website: taxfix.de, sector: fintech }
+  - { name: Trustpilot, website: trustpilot.com, sector: saas }
+  - { name: Deliveroo, website: deliveroo.co.uk, sector: bigtech }
+  - { name: Just Eat Takeaway, aliases: [Just Eat], website: justeattakeaway.com, sector: bigtech }
+  - { name: Bolt, website: bolt.eu, sector: bigtech }
+  - { name: FreeNow, website: free-now.com, sector: bigtech }
+  - { name: Fexco Payments, aliases: [Fexco], website: fexco.com, sector: fintech }

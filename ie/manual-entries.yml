@@ -1,0 +1,97 @@
+# Hand-curated portals.yml entries for career-ops-ie (fork-local).
+#
+# ie/build-portals.mjs merges these with the employers that
+# ie/resolve-ie-employers.mjs verified (ie/data/resolution.json). An entry here
+# wins over a resolved board with the same careers_url. `{{titles}}` is
+# replaced with the owner's title keywords (see build-portals.mjs --titles).
+#
+# Every entry was probed live on 2026-11-30 (see docs/IE_SOURCES.md and
+# docs/IE_COVERAGE.md for what was checked).
+
+tracked_companies:
+  # ── Big employers with single-company providers, scoped to Ireland ──
+  - name: Google
+    provider: google
+    careers_url: https://www.google.com/about/careers/applications/jobs/results/
+    google:
+      location: "Ireland"
+      full_board: true
+    notes: "career-ops-ie: Dublin EMEA HQ. Full board filtered to location=Ireland."
+    enabled: true
+
+  - name: Amazon / AWS
+    provider: amazon
+    careers_url: https://www.amazon.jobs/en/
+    amazon:
+      normalized_country_code: [IRL]   # a facet filter must be an array (key[]=IRL)
+    notes: "career-ops-ie: Dublin and Cork (AWS). Country facet IRL."
+    enabled: true
+
+  - name: Apple
+    provider: apple
+    careers_url: https://jobs.apple.com/en-ie/search
+    apple:
+      location: ireland-IRL
+      queries: "{{titles5}}"
+    max_pages: 2
+    notes: "career-ops-ie: Cork EMEA HQ (Hollyhill). Apple needs queries or teams; queries are your first 5 title keywords."
+    enabled: true
+
+  # ── Semi-states and large Irish employers on Oracle Recruiting Cloud / SuccessFactors ──
+  - name: DAA (Dublin and Cork airports)
+    careers_url: https://fa-etol-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions
+    notes: "career-ops-ie: semi-state. Link found on daa.ie/careers."
+    enabled: true
+
+  - name: An Post
+    careers_url: https://fa-ewnd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/requisitions
+    notes: "career-ops-ie: semi-state. Link found on anpost.com/careers."
+    enabled: true
+
+  - name: ESB
+    careers_url: https://careers.esb.ie/go/All-Jobs/882102/
+    provider: successfactors
+    notes: "career-ops-ie: semi-state. Branded SuccessFactors RMK site linked from esb.ie/careers."
+    enabled: true
+
+job_boards:
+  # ── Public sector ──
+  - name: publicjobs.ie (Public Appointments Service)
+    provider: oleeo-ie
+    careers_url: https://publicjobs.tal.net/vx/lang-en-GB/mobile-0/appcentre-ext/brand-4/candidate/jobboard/vacancy/3/adv/
+    max_pages: 20
+    notes: "career-ops-ie provider. Every civil and public service competition. Closing dates are hard deadlines; most require the publicjobs application form."
+    enabled: true
+
+  # ── EU public job-mobility portal (JobsIreland vacancies flow here) ──
+  - name: EURES (Ireland)
+    provider: eures-ie
+    eures:
+      country: ie
+      max_pages: 25
+    notes: "career-ops-ie provider. European Commission public API: every Irish vacancy (~1,000, 50 per page), filtered locally by title_filter."
+    enabled: true
+
+  # ── Remote / startup boards: only useful with the Remote-EMEA toggle ──
+  - name: Remote.com (EMEA roles)
+    provider: remote-com
+    careers_url: https://apply.remote.com/jobs
+    notes: "career-ops-ie: kept only by location_filter when include_remote_emea is on."
+    enabled: "{{remote_emea}}"
+
+  - name: Himalayas
+    provider: himalayas
+    notes: "career-ops-ie: remote roles; Irish/EMEA eligibility decided by location_filter."
+    enabled: "{{remote_emea}}"
+
+  - name: Hacker News — Who is Hiring
+    provider: hackernews
+    notes: "career-ops-ie: free-form posts; location rarely structured, so many pass the location filter."
+    enabled: false
+
+  # ── Agencies with a public feed (agency postings often hide the employer) ──
+  - name: Lincoln Recruitment (agency)
+    careers_url: https://www.lincoln.ie/jobs/
+    provider: wp-job-manager
+    notes: "career-ops-ie: AGENCY. Off by default: agency postings frequently omit the employer (Source Indexing Policy rule 1). ie-signals flags them; confirm at the employer."
+    enabled: false
