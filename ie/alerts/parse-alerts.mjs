@@ -21,6 +21,7 @@
 
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
+import { isMainModule } from '../../lib/is-main-module.mjs';
 import { isAggregatorUrl } from '../../url-key.mjs';
 
 // Irish boards career-ops' url-key.mjs does not list. Alert links on these are
@@ -229,6 +230,6 @@ async function main() {
   }
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (isMainModule(import.meta.url)) {
   main().catch((err) => { console.error(err.message); process.exit(1); });
 }

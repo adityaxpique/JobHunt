@@ -2,11 +2,15 @@
 
 Your Ireland-focused job-hunting setup, built on
 [career-ops](https://github.com/santifer/career-ops) (MIT). career-ops does the
-scanning, A–F evaluation, tailored CVs and cover letters, the fact gate and the
+scanning, A-H evaluation reports with a 1–5 score, tailored CVs and cover letters, the fact gate and the
 tracker. This fork adds Irish employers, Irish sources, Irish CV conventions and
 Irish market flags, without editing career-ops' own files.
 
-**It never applies for you.** It finds, scores and drafts. You open the posting and apply by hand.
+| Guarantee | What it means |
+|---|---|
+| **Human-in-the-Loop** | The AI evaluates and recommends; you decide and act. The system never submits an application, and you always have the final call <!-- hitl: absolute guarantee. Do not add "automatically", "by itself", "without your permission" or any other hedge when translating this row. --> |
+
+It finds, scores and drafts. You open the posting and apply by hand.
 
 - What runs overnight and what's left for you: `PROGRESS-IE.md` (morning summary at the top)
 - Why things are the way they are: `DECISIONS-IE.md`

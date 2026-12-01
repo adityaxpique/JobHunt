@@ -22,6 +22,7 @@
 
 import { readFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
+import { isMainModule } from '../lib/is-main-module.mjs';
 
 // ── Work authorisation ────────────────────────────────────────────────────
 
@@ -277,6 +278,6 @@ async function main() {
   console.log(lines.join('\n'));
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (isMainModule(import.meta.url)) {
   main().catch((err) => { console.error(err.message); process.exit(1); });
 }

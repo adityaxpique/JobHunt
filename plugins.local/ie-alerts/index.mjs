@@ -10,7 +10,8 @@
 // For alerts that arrive by Gmail label instead, the bundled `gmail` plugin
 // works unchanged; see docs/IE_ALERTS.md.
 
-import { readdirSync, readFileSync, mkdirSync, renameSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, mkdirSync, existsSync } from 'node:fs';
+import { renameSyncWithRetry } from '../../lib/rename-retry.mjs';
 import { join } from 'node:path';
 import { parseEml, parseAlert } from '../../ie/alerts/parse-alerts.mjs';
 
@@ -32,7 +33,7 @@ export default {
       for (const j of found) jobs.push({ title: j.title, url: j.url, company: j.company, location: j.location });
       if (!ctx?.dryRun) {
         mkdirSync(done, { recursive: true });
-        renameSync(join(inbox, f), join(done, f));
+        renameSyncWithRetry(join(inbox, f), join(done, f));
       }
     }
     return jobs;

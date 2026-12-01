@@ -17,6 +17,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadYaml } from '../../lib/yaml-document.mjs';
+import { getProfilePath } from '../../path-resolver.mjs';
 import { resolveSettings, mapRecord, employerKeysFromScanHistory, dedupePreferEmployer, checkRunGate } from './_helpers.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -73,7 +74,7 @@ export default {
     const log = (m) => (typeof ctx?.log === 'function' ? ctx.log(m) : console.error(m));
     const dataRoot = ctx?.dataRoot || process.cwd();
     let profile = {};
-    try { profile = loadYaml(readText(join(dataRoot, 'config', 'profile.yml'))) || {}; } catch { profile = {}; }
+    try { profile = loadYaml(readText(getProfilePath(dataRoot))) || {}; } catch { profile = {}; }
     const settings = resolveSettings(ctx?.settings || {}, profile);
     if (!settings.search_terms.length) {
       throw new Error('jobspy-ie: no search terms. Set target_roles.primary in config/profile.yml or search_terms in config/plugins.yml');
