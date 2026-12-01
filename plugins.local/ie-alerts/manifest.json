@@ -1,0 +1,13 @@
+{
+  "id": "ie-alerts",
+  "name": "Irish job-alert emails (career-ops-ie)",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "description": "Turn saved IrishJobs.ie, Jobs.ie, Indeed, publicjobs.ie and LinkedIn alert emails (.eml in data/alerts-inbox/) into pipeline leads. Reads local files only.",
+  "hooks": ["ingest"],
+  "jobPostings": true,
+  "requiredEnv": [],
+  "allowedHosts": [],
+  "humanInTheLoop": true,
+  "homepage": "https://github.com/career-ops-hq/career-ops"
+}
