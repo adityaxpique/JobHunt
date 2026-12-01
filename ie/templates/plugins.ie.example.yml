@@ -1,0 +1,24 @@
+# career-ops-ie additions to config/plugins.yml (copy the blocks you want).
+# Upstream's full template: config/plugins.example.yml. Plugins stay OFF until
+# enabled here; the live config/plugins.yml is yours and gitignored.
+
+plugins:
+  # ── jobspy-ie (ingest, plugins.local/) ── Indeed IE, LinkedIn guest, Glassdoor IE,
+  # Google Jobs, low volume, personal use only. Read plugins.local/jobspy-ie/README.md
+  # (risks + venv setup) BEFORE enabling. Run: node plugins.mjs run jobspy-ie
+  jobspy-ie:
+    enabled: false
+    # sites: [indeed, linkedin, glassdoor, google]
+    # search_terms: ["software engineer"]     # default: target_roles.primary
+    # locations: ["Dublin, Ireland", "Cork, Ireland", "Galway, Ireland", "Limerick, Ireland", "Ireland"]
+    # results_wanted: 25
+    # hours_old: 72
+    # delay_seconds: [20, 45]
+    # runs_per_day: 1
+
+  # ── gmail (ingest, bundled) ── job-alert emails from a Gmail label. See docs/IE_ALERTS.md.
+  # Needs GMAIL_CLIENT_ID / GMAIL_CLIENT_SECRET / GMAIL_REFRESH_TOKEN in .env.
+  gmail:
+    enabled: false
+    # label: "Job Alerts IE"
+    # days_back: 7
