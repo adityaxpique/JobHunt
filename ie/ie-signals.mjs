@@ -115,6 +115,8 @@ export const IRISH_AGENCIES = [
   'Noel Recruitment', 'Matrix Recruitment', 'TechEire', 'Eden Scott', 'Barden', 'Tandem Project Management',
   'Zachary Daniels', 'Murray Consultants', 'Hewitt Recruitment', 'Archer Recruitment',
   'Azon Recruitment', 'Vertex Recruitment', 'Code Red Recruitment', 'Cregg Recruitment', 'Wallace Myers',
+  'Adecco', 'Randstad', 'Manpower', 'ManpowerGroup', 'Kelly Services', 'Reed', 'Sanderson', 'Morgan Hunt',
+  'PageGroup', 'Page Personnel', 'Crewit Resourcing', 'Staffline', 'Talent Hub',
 ];
 
 const AGENCY_PHRASES = /\b(on behalf of (our|a|an) (client|leading|global|well[- ]known|fast[- ]growing)|our client(,| is| are|'s)|my client(,| is)|recruitment (agency|consultan\w+|partner)|we are recruiting for|we are (currently )?working with (a|an|one of)|employment agency licen[cs]e|licen[cs]ed (employment|recruitment) agency|EA licen[cs]e|employment agency act)/i;
@@ -163,7 +165,7 @@ export function detectPublicSector(text) {
 
 const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
 const MONTH_RE = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
-const MARKER_RE = '(?:closing\\s+date(?:\\s+for\\s+(?:receipt\\s+of\\s+)?applications)?|applications?\\s+(?:must\\s+be\\s+received\\s+by|close[sd]?(?:\\s+on)?)|deadline(?:\\s+for\\s+applications)?|apply\\s+by|closes?|latest\\s+date\\s+for\\s+(?:receipt\\s+of\\s+)?(?:completed\\s+)?applications)';
+const MARKER_RE = '(?:closing\\s+date(?:\\s+for\\s+(?:the\\s+|this\\s+)?(?:receipt\\s+of\\s+)?(?:completed\\s+)?(?:applications?|vacancy|vacancies|post|role|position|competition))?|applications?\\s+(?:must\\s+be\\s+received\\s+by|close[sd]?(?:\\s+on)?)|deadline(?:\\s+for\\s+applications)?|apply\\s+by|closes?|latest\\s+date\\s+for\\s+(?:receipt\\s+of\\s+)?(?:completed\\s+)?applications)';
 const WEEKDAY = '(?:(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?,?\\s+)?';
 const TIME = '(?:\\d{1,2}(?::|\\.)\\d{2}\\s*(?:am|pm)?|\\d{1,2}\\s*(?:am|pm)|noon|midday|midnight)';
 const JOIN = '[\\s:,\\-–—]*(?:is|on|by|of)?[\\s:,]*(?:' + TIME + '[\\s,]*(?:\\(?(?:irish|gmt|ist)\\s*time\\)?)?[\\s,]*(?:on)?[\\s,]*)?';

@@ -32,6 +32,15 @@ export const IE_COUNTIES = [
   'County Kerry', 'County Mayo', 'County Westmeath',
 ];
 
+// The 26 counties of the Republic, as bare names: public-sector boards write
+// "Kerry County Council" or "Louth, Meath" with no country.
+export const IE_BARE_COUNTIES = [
+  'Carlow', 'Cavan', 'Clare', 'Cork', 'Donegal', 'Dublin', 'Galway', 'Kerry',
+  'Kildare', 'Kilkenny', 'Laois', 'Leitrim', 'Limerick', 'Longford', 'Louth',
+  'Mayo', 'Meath', 'Monaghan', 'Offaly', 'Roscommon', 'Sligo', 'Tipperary',
+  'Waterford', 'Westmeath', 'Wexford', 'Wicklow',
+];
+
 export const NI_PLACES = ['Belfast', 'Derry', 'Londonderry', 'Newry', 'Lisburn', 'Craigavon', 'Northern Ireland'];
 
 // Places that share an Irish name. A location naming one of these and no
@@ -44,7 +53,7 @@ const wordRe = (list) => new RegExp(`(?:^|[^\\p{L}])(?:${list.map(escape).join('
 
 const COUNTRY_RE = /(?:^|[^\p{L}])(republic of ireland|ireland|éire|eire)(?=$|[^\p{L}])/iu;
 const CODE_RE = /(?:^|[\s,(\/|-])(IE|IRL)(?=$|[\s,)\/|-])/; // case-sensitive: "ie" is too common in prose
-const CITY_RE = wordRe([...IE_CITIES, ...IE_COUNTIES]);
+const CITY_RE = wordRe([...IE_CITIES, ...IE_COUNTIES, ...IE_BARE_COUNTIES]);
 const NI_RE = wordRe(NI_PLACES);
 const REMOTE_IE_RE = /remote[^a-z]{0,6}(ireland|ie\b|irl\b)/i;
 const EMEA_REMOTE_RE = /remote[^a-z]{0,6}(emea|europe|eu\b)|\b(emea|europe)\b[^a-z]{0,6}remote/i;

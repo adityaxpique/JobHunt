@@ -34,7 +34,96 @@ by naming: every such file carries `ie`/`IE_` in its name. Current list:
 - `modes/regional/ie.md`
 - `docs/IE_PLAN.md`, `docs/IE_COVERAGE.md`, `docs/IE_SOURCES.md`, `docs/IE_ALERTS.md`
 - `tests/ie-*.test.mjs`, `tests/providers/*-ie.test.mjs`
+- `tests/fixtures/oleeo-ie-page*.html`, `tests/fixtures/ie-alerts/` (synthetic)
 - `providers/*-ie.mjs`
 
 **D-004 · Commit attribution.** Per the brief §12, commits carry no AI trailer
 and the git identity is left as configured.
+
+**D-005 · Verification rule for employers.** An employer counts as "hiring in
+Ireland" only if a live posting's location (or Lever-style country code) is in
+the Republic of Ireland when probed (`ie/ie-locations.mjs`). Slug guesses from
+`discover-ats.mjs` that showed no Irish posting are dropped, never written
+disabled: probes showed them to be same-name companies (e.g. "Google" → a 1-job
+Breezy board). Registry boards with no Irish posting are written `enabled: false`.
+
+**D-006 · Location filter.** `always_allow` = Irish cities and counties (rescues
+"London; Dublin" multi-location posts). `allow` adds "Ireland"/"IRL". `block` =
+Northern Ireland places unless `--ni`. `block_hard` = US homonyms ("Dublin, OH",
+"Dublin, CA", …). `remote_title_fallback: false`, so a "Remote" title cannot rescue a
+non-Irish posting. Remote-EMEA boards are enabled only with `--emea`. A generic
+"Remote" is not allowed, because big employers use it for US-remote roles.
+
+**D-007 · Title filter default.** The owner's target roles are unknown, so the
+generated `title_filter` uses a broad tech/business keyword list marked
+`TODO(owner)`. It is replaced by `target_roles.primary` once that is set
+(`node ie/build-portals.mjs --force`). This is targeting, not a personal fact.
+
+**D-008 · Work authorisation field.** `location.work_authorisation` (nested, so
+`validate-profile.mjs` raises no unknown-key warning) holds the owner's status.
+`authorized_in` and `needs_sponsorship` are left **commented out**, because a
+`TODO(owner)` string in a boolean field would read as truthy. `ie-signals` returns
+`unknown`, never a guess, while the field is unset.
+
+**D-009 · Onboarding with a pre-filled profile.** career-ops' onboarding skips
+its profile questions when `config/profile.yml` exists. To keep the owner being
+asked, `modes/_custom.md` (installed from `ie/templates/_custom.ie.md`) has a house
+rule: any `TODO(owner)` value is treated as missing and asked for before the first
+evaluation.
+
+**D-010 · Regional mode wiring without patching the router.** The skill router
+(`.agents/skills/career-ops/SKILL.md`) is a system file. Instead of adding an
+`ie` route there, the `_custom.md` house rule tells every mode to read
+`modes/regional/ie.md` for Irish jobs (or when `location.regional_mode: ie`).
+
+**D-011 · Closing dates.** `oleeo-ie` returns `closesAt` as `YYYY-MM-DD`, which
+`scan.mjs` already records in scan-history's `closes_at` column. For other sources
+(Irish day-first dates such as "04/12/2026", which `closing-soon.mjs` refuses to
+guess), `ie/ie-signals.mjs` converts the date to ISO, and the house rule writes
+`closes YYYY-MM-DD` into tracker notes so `closing-soon.mjs` can read it.
+`closing-soon.mjs` itself is **not** patched.
+
+**D-012 · Providers built vs deferred.** Built: `oleeo-ie` (publicjobs.ie) and
+`eures-ie` (EURES / JobsIreland), both explicit-only (`detect()` claims only
+`provider: <id>`), so a future upstream Oleeo/EURES provider cannot collide on URL
+detection. Deferred with reasons in `docs/IE_SOURCES.md`: gradireland,
+localgovernmentjobs.ie, HSE (client-side JSON), RecruitIreland, EURAXESS, CoreHR
+(stateful POST forms; a bare POST answers 403).
+
+**D-013 · Irish boards as aggregators.** Upstream's `url-key.mjs` knows
+`indeed.com`, `linkedin.com` and `glassdoor.com`, but not `irishjobs.ie`, `jobs.ie` or
+`glassdoor.ie`. The only override (`CAREER_OPS_AGGREGATOR_DOMAINS`) is a global
+env var that also changes upstream's repost warnings, so it is not set. The fork's
+own code (`ie/alerts/parse-alerts.mjs` `isBoardUrl`, jobspy-ie) layers an Irish
+board list on top instead.
+
+**D-014 · Plugins in `plugins.local/`.** `jobspy-ie` and `ie-alerts` are committed
+through `.gitignore` negations. The JobSpy venv (`.venv/`) stays ignored. The
+plugin README is the authority on risks. Neither plugin is enabled in any config,
+and `ie/templates/plugins.ie.example.yml` documents the blocks (upstream's
+`config/plugins.example.yml` is a system file and is not edited).
+
+**D-015 · Windows drive-letter casing.** In a session whose working directory is
+`c:\…` (lowercase drive, as the VS Code agent shell reports it), career-ops' PDF
+renderer refuses the local file (`net::ERR_FAILED`), and several upstream tests fail on
+`c:\` vs `C:\`. Running from `C:\…` fixes the renderer. The test failures are
+recorded in the baseline and not "fixed" (upstream behaviour).
+
+## System-file patches
+
+None. Every Ireland change is in fork-owned files (see D-002, D-003). The only
+upstream-tracked file touched is `.gitignore`, which gained an **appended** block
+(local-paths declaration + `plugins.local/` negations), the route
+`config/local-paths.example.txt` documents. If an update rewrites `.gitignore`,
+re-append:
+
+```
+!config/local-paths.txt
+!plugins.local/
+plugins.local/*
+!plugins.local/jobspy-ie/
+plugins.local/jobspy-ie/.venv/
+plugins.local/jobspy-ie/__pycache__/
+ie/data/.discover-*
+!plugins.local/ie-alerts/
+```

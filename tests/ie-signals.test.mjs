@@ -103,3 +103,8 @@ check(classifyLocation('Remote - EMEA').remoteEMEA, 'Remote - EMEA toggle signal
 check(isIrishJob({ location: '', country: 'IE' }), 'Lever-style country code IE');
 check(isIrishJob({ location: 'London', locations: ['London', 'Galway'] }), 'locations[] with Galway');
 check(!isIrishJob({ location: 'Belfast' }) && isIrishJob({ location: 'Belfast' }, { includeNI: true }), 'NI only when toggled');
+check(classifyLocation('Kerry County Council').ie && classifyLocation('Louth, Meath').ie, 'bare county names (public-sector boards)');
+check(!classifyLocation('Italy').ie, 'a foreign country is not Irish');
+check(cd('The closing date for this vacancy is 14/12/2026, 17:00') === '2026-12-14', '"closing date for this vacancy is DD/MM/YYYY, 17:00" (publicjobs page shape)');
+check(cd('Closing Date for Application 14/12/2026, 17:00') === '2026-12-14', '"Closing Date for Application" (publicjobs page shape)');
+check(detectAgency('ICT Financial Data Analyst', { company: 'ADECCO IRELAND LIMITED' }).agencyName === 'Adecco', 'Adecco (company field, upper case) is an agency');
